@@ -27,7 +27,7 @@ export default function Contact() {
     const body = encodeURIComponent(
       `Name: ${form.name}\nCompany: ${form.company || "N/A"}\nEmail: ${form.email}\nProject Type: ${form.projectType}\n\n${form.message}`
     );
-    window.location.href = `mailto:info@prismsystems.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:techkrypton65@gmail.com?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -95,7 +95,7 @@ export default function Contact() {
                 commitment required. We&apos;ll help you figure out the right
                 approach before any work begins.
               </p>
-              <a href="mailto:info@prismsystems.com?subject=Consultation%20Request"
+              <a href="mailto:techkrypton65@gmail.com?subject=Consultation%20Request"
                 className="fold-tr btn-shine bg-gradient-to-r from-blue to-violet hover:opacity-90 text-white font-semibold px-6 py-3 transition-opacity inline-block text-sm">
                 Schedule a Call
               </a>
