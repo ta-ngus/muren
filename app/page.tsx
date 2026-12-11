@@ -60,7 +60,7 @@ export default function Home() {
             <p className="text-slate leading-relaxed mb-4">
               Prism Systems combines modern software engineering principles with
               emerging technologies to develop secure, reliable, and
-              user-centered solutions — built with a strong emphasis on
+              user-centered solutions built with a strong emphasis on
               quality, scalability, usability, and long-term value.
             </p>
             <Link href="/about" className="text-blue font-semibold hover:text-violet transition-colors">Learn more about us →</Link>

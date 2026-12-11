@@ -32,7 +32,7 @@ export default function Footer() {
         <div>
           <h4 className="font-semibold mb-2 text-cyan">Contact</h4>
           <ul className="space-y-1 text-sm text-white/80">
-            <li>info@prismsystems.com</li>
+            <li>techkrypton65@gmail.com</li>
             <li>Nairobi, Kenya</li>
           </ul>
         </div>

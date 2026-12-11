@@ -36,7 +36,7 @@ export default function Products() {
             <h1 className="text-4xl md:text-5xl font-semibold mt-3 mb-4">Solutions shaped around your challenge.</h1>
             <p className="max-w-2xl mx-auto text-white/80 text-lg font-light mt-2">
               Every organization&apos;s problem is different. Here&apos;s where
-              we bring the deepest expertise — and what we can build for you.
+              we bring the deepest expertise and what we can build for you.
             </p>
           </Reveal>
         </div>
