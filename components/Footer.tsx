@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="h-px bg-gradient-to-r from-blue via-violet to-cyan" />
       <div className="max-w-6xl mx-auto px-6 py-14 grid gap-10 md:grid-cols-4">
         <div>
-          <Logo onDark />
+          <Logo onDark variant="stacked" className="h-24 w-auto" />
           <p className="text-sm text-white/60 mt-4 max-w-xs">{siteConfig.tagline}</p>
         </div>
 

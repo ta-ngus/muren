@@ -39,6 +39,7 @@ export default function Products() {
         title="Solutions shaped around your challenge."
         description="Every organization's problem is different. Here's where we bring the deepest expertise, and what we can build for you."
         image="/images/service-web.jpg"
+        video="/videos/products.mp4"
       />
 
       {/* Capabilities */}
