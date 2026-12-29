@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
-import Spotlight from "@/components/Spotlight";
+import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import { siteConfig } from "@/lib/site";
 
@@ -13,16 +13,12 @@ export const metadata: Metadata = {
 export default function Contact() {
   return (
     <div>
-      <Spotlight className="overflow-hidden bg-prism-gradient text-white">
-        <div className="absolute -top-10 -right-10 w-56 h-56 bg-white/10 fold-tr animate-drift" />
-        <div className="absolute top-10 right-16 w-48 h-48 bg-cyan/20 rounded-full glow-orb animate-drift" />
-        <div className="relative max-w-6xl mx-auto px-6 py-24 text-center">
-          <Reveal>
-            <span className="font-[family-name:var(--font-mono)] text-xs tracking-widest text-white/80 uppercase">Get in touch</span>
-            <h1 className="text-4xl md:text-5xl font-semibold mt-3 mb-4">Let&apos;s talk about your next project.</h1>
-          </Reveal>
-        </div>
-      </Spotlight>
+      <PageHero
+        eyebrow="Get in Touch"
+        title="Let's talk about your next project."
+        image="/images/about.jpg"
+      />
+
 
       <section className="max-w-5xl mx-auto px-6 py-24 grid md:grid-cols-5 gap-10">
         <div className="md:col-span-3">

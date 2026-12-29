@@ -144,3 +144,7 @@ h1, h2, h3, h4 {
 .animate-marquee {
   animation: marquee 24s linear infinite;
 }
+/* Hero video: respect reduced-motion preference (the still image stays visible) */
+@media (prefers-reduced-motion: reduce) {
+  .hero-video { display: none; }
+}

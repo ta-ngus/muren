@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import Spotlight from "@/components/Spotlight";
+import PageHero from "@/components/PageHero";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -34,20 +34,12 @@ const industries = ["Fintech", "Real Estate", "Retail & E-commerce", "Healthcare
 export default function Products() {
   return (
     <div>
-      <Spotlight className="overflow-hidden bg-prism-gradient text-white">
-        <div className="absolute bottom-0 -left-12 w-60 h-60 bg-white/10 fold-bl animate-drift" />
-        <div className="absolute bottom-10 left-10 w-52 h-52 bg-amber/20 rounded-full glow-orb animate-drift" />
-        <div className="relative max-w-6xl mx-auto px-6 py-24 text-center">
-          <Reveal>
-            <span className="font-[family-name:var(--font-mono)] text-xs tracking-widest text-white/80 uppercase">What We Build</span>
-            <h1 className="text-4xl md:text-5xl font-semibold mt-3 mb-4">Solutions shaped around your challenge.</h1>
-            <p className="max-w-2xl mx-auto text-white/80 text-lg font-light mt-2">
-              Every organization&apos;s problem is different. Here&apos;s where
-              we bring the deepest expertise and what we can build for you.
-            </p>
-          </Reveal>
-        </div>
-      </Spotlight>
+      <PageHero
+        eyebrow="What We Build"
+        title="Solutions shaped around your challenge."
+        description="Every organization's problem is different. Here's where we bring the deepest expertise, and what we can build for you."
+        image="/images/service-web.jpg"
+      />
 
       <section className="max-w-6xl mx-auto px-6 py-24 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {capabilities.map((cap, i) => (
