@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Metric Forge Technologies";
+export const alt = "MetricForge Technologies";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -19,7 +19,7 @@ export default function OpengraphImage() {
           color: "white",
         }}
       >
-        <div style={{ display: "flex", fontSize: 84, fontWeight: 700 }}>Metric Forge</div>
+        <div style={{ display: "flex", fontSize: 84, fontWeight: 700 }}>MetricForge</div>
         <div style={{ display: "flex", fontSize: 34, letterSpacing: 10, textTransform: "uppercase", marginTop: 8, opacity: 0.85 }}>
           Technologies
         </div>

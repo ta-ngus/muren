@@ -43,7 +43,7 @@ function Field({
     <div>
       <label htmlFor={id} className="block text-foreground font-medium mb-2 text-sm">
         {label}
-        {optional && <span className="text-slate/60 font-normal"> (optional)</span>}
+        {optional && <span className="text-slate/70 font-normal"> (optional)</span>}
       </label>
       {children}
       {error && (
@@ -64,7 +64,7 @@ export default function ContactForm() {
   const [submitting, setSubmitting] = useState(false);
 
   const input = (name: string) =>
-    `w-full border bg-surface px-4 py-3 focus:outline-none focus:border-blue transition-colors fold-tr text-foreground ${
+    `w-full border bg-background px-4 py-3 text-foreground placeholder:text-slate/50 transition focus:outline-none focus:border-blue focus:ring-2 focus:ring-blue/30 ${
       errors[name] ? "border-red-500" : "border-surface-border"
     }`;
   const a11y = (name: string) => ({
@@ -110,21 +110,21 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-      <Field id="name" label="Name" error={errors.name}>
-        <input id="name" name="name" type="text" required autoComplete="name" maxLength={100}
-          value={form.name} onChange={handleChange} className={input("name")} {...a11y("name")} />
-      </Field>
+      <div className="grid sm:grid-cols-2 gap-6">
+        <Field id="name" label="Name" error={errors.name}>
+          <input id="name" name="name" type="text" required autoComplete="name" maxLength={100}
+            value={form.name} onChange={handleChange} className={input("name")} {...a11y("name")} />
+        </Field>
+        <Field id="email" label="Email" error={errors.email}>
+          <input id="email" name="email" type="email" required autoComplete="email" maxLength={254}
+            value={form.email} onChange={handleChange} className={input("email")} {...a11y("email")} />
+        </Field>
+      </div>
 
       <Field id="company" label="Company" optional error={errors.company}>
         <input id="company" name="company" type="text" autoComplete="organization" maxLength={120}
           placeholder="Company Name or Individual"
-          value={form.company} onChange={handleChange}
-          className={`${input("company")} placeholder:text-slate/50`} {...a11y("company")} />
-      </Field>
-
-      <Field id="email" label="Email" error={errors.email}>
-        <input id="email" name="email" type="email" required autoComplete="email" maxLength={254}
-          value={form.email} onChange={handleChange} className={input("email")} {...a11y("email")} />
+          value={form.company} onChange={handleChange} className={input("company")} {...a11y("company")} />
       </Field>
 
       <Field id="projectType" label="Project Type" error={errors.projectType}>
@@ -138,7 +138,7 @@ export default function ContactForm() {
       </Field>
 
       <Field id="message" label="Message" error={errors.message}>
-        <textarea id="message" name="message" required rows={5} maxLength={3000}
+        <textarea id="message" name="message" required rows={6} maxLength={3000}
           value={form.message} onChange={handleChange} className={input("message")} {...a11y("message")} />
       </Field>
 

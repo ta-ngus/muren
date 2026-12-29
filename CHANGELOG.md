@@ -1,7 +1,7 @@
 # Changelog
 
-## 2026-12-29: Metric Forge Technologies
-- Rebranded from Prism Systems to Metric Forge Technologies; temporary text wordmark pending the new logo
+## 2026-12-29: MetricForge Technologies
+- Rebranded from Prism Systems to MetricForge Technologies; temporary text wordmark pending the new logo
 - Contact form rebuilt with a server-side API: validation, sanitisation, honeypot and timing bot protection, rate limiting, email notification and confirmation
 - Thank-you page, custom 404 and error pages
 - Security headers (CSP, HSTS, and others)

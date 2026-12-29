@@ -10,7 +10,7 @@ export default function Logo({ onDark = false }: { onDark?: boolean }) {
       </span>
       <span className={`flex flex-col leading-none ${onDark ? "text-white" : "text-foreground"}`}>
         <span className="font-[family-name:var(--font-display)] font-semibold tracking-tight text-lg">
-          METRIC FORGE
+          METRICFORGE
         </span>
         <span className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.3em] uppercase opacity-70 mt-1">
           Technologies

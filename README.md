@@ -1,6 +1,6 @@
-# Metric Forge Technologies Website
+# MetricForge Technologies Website
 
-Marketing and enquiry website for **Metric Forge Technologies**, a technology company building websites, AI and automation solutions, fintech and proptech platforms, data engineering, cloud, and custom enterprise software.
+Marketing and enquiry website for **MetricForge Technologies**, a technology company building websites, AI and automation solutions, fintech and proptech platforms, data engineering, cloud, and custom enterprise software.
 
 Tagline: *Intelligent Solutions. Real Impact.*
 

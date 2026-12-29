@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about Metric Forge Technologies: a product company and technology partner building secure, scalable, AI-driven software.",
+    "Learn about MetricForge Technologies: a product company and technology partner building secure, scalable, AI-driven software.",
   alternates: { canonical: "/about" },
 };
 
