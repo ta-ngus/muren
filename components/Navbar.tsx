@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useEffect, useState } from "react";
+import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const links = [
@@ -31,18 +31,11 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
-        <Link href="/" className="flex items-center group">
-          <Image
-            src="/logo.png"
-            alt="Prism Systems"
-            width={200}
-            height={146}
-            className="h-11 w-auto"
-            priority
-          />
+        <Link href="/" className="flex items-center" aria-label="Metric Forge Technologies home">
+          <Logo />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-8" aria-label="Main">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -61,6 +54,7 @@ export default function Navbar() {
             className="text-foreground text-xl"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
+            aria-expanded={open}
           >
             {open ? "✕" : "☰"}
           </button>
@@ -68,7 +62,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav className="md:hidden flex flex-col gap-4 px-6 pb-5 bg-background border-t border-surface-border">
+        <nav className="md:hidden flex flex-col gap-4 px-6 pb-5 bg-background border-t border-surface-border" aria-label="Mobile">
           {links.map((link) => (
             <Link
               key={link.href}

@@ -1,6 +1,13 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Spotlight from "@/components/Spotlight";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "What We Build",
+  description: "Websites, AI automation, fintech and proptech platforms, data engineering, cloud, and custom enterprise software built around your challenge.",
+  alternates: { canonical: "/products" },
+};
 
 const accents = ["blue", "violet", "cyan", "emerald", "amber"];
 
@@ -101,7 +108,7 @@ export default function Products() {
           <Reveal>
             <div className="text-center mb-12">
               <span className="font-[family-name:var(--font-mono)] text-xs tracking-widest text-blue uppercase">Proven in production</span>
-              <h2 className="text-3xl font-semibold text-foreground mt-2">Built by Prism Systems</h2>
+              <h2 className="text-3xl font-semibold text-foreground mt-2">Built by MetricForge Technologies</h2>
             </div>
           </Reveal>
           <div className="grid md:grid-cols-2 gap-8">

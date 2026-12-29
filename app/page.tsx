@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Spotlight from "@/components/Spotlight";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
@@ -20,7 +23,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={150}>
             <p className="max-w-2xl text-white/80 text-lg font-light">
-              Prism Systems designs, builds, and delivers intelligent digital
+              MetricForge Technologies designs, builds, and delivers intelligent digital
               solutions that solve real-world challenges through software,
               artificial intelligence, and innovation.
             </p>
@@ -58,7 +61,7 @@ export default function Home() {
             <span className="font-[family-name:var(--font-mono)] text-xs tracking-widest text-blue uppercase">Who we are</span>
             <h2 className="text-3xl font-semibold text-foreground mt-2 mb-4">Technology Built for Lasting Value</h2>
             <p className="text-slate leading-relaxed mb-4">
-              Prism Systems combines modern software engineering principles with
+              MetricForge Technologies combines modern software engineering principles with
               emerging technologies to develop secure, reliable, and
               user-centered solutions built with a strong emphasis on
               quality, scalability, usability, and long-term value.
