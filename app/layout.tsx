@@ -5,6 +5,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ChatAssistant from "@/components/ChatAssistant";
+import ScrollProgress from "@/components/ScrollProgress";
 import { siteConfig } from "@/lib/site";
 
 const spaceGrotesk = Space_Grotesk({ variable: "--font-display", subsets: ["latin"], weight: ["500", "600", "700"] });
@@ -77,9 +79,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
+        <ScrollProgress />
         <Navbar />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
+        <ChatAssistant />
         <Analytics />
         <SpeedInsights />
       </body>

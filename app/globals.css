@@ -148,3 +148,53 @@ h1, h2, h3, h4 {
 @media (prefers-reduced-motion: reduce) {
   .hero-video { display: none; }
 }
+
+/* Prevent sideways scrolling while elements slide in from the edges */
+html, body { overflow-x: clip; }
+
+/* Directional reveals (used by <Reveal direction="left|right|zoom">) */
+.reveal-left  { transform: translateX(-48px); }
+.reveal-right { transform: translateX(48px); }
+.reveal-zoom  { transform: scale(0.94); }
+
+/* Image reveal: a colour panel sweeps away while the photo settles in */
+.img-reveal { position: relative; overflow: hidden; }
+.img-reveal > .img-inner {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.15);
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.img-reveal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--color-blue), var(--color-violet));
+  transform: scaleX(1);
+  transform-origin: var(--curtain-origin, right);
+  transition: transform 0.9s cubic-bezier(0.77, 0, 0.18, 1);
+}
+.img-reveal.is-visible::after { transform: scaleX(0); }
+.img-reveal.is-visible > .img-inner { transform: scale(1); }
+
+/* Chat assistant */
+@keyframes chat-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.animate-chat-in { animation: chat-in 0.25s ease-out both; }
+@keyframes typing-dot {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+.typing-dot { animation: typing-dot 1.2s infinite; }
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-left, .reveal-right, .reveal-zoom { transform: none; }
+  .img-reveal::after { display: none; }
+  .img-reveal > .img-inner { transform: none; transition: none; }
+  .animate-chat-in, .typing-dot, .animate-marquee { animation: none; }
+}
