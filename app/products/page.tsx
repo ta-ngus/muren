@@ -4,6 +4,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 import ProductCards from "@/components/ProductCards";
+import TechStack from "@/components/TechStack";
 
 export const metadata: Metadata = {
   title: "What We Build",
@@ -103,12 +104,14 @@ export default function Products() {
         </Reveal>
       </section>
 
+      <TechStack />
+
       {/* Our own products */}
       <section className="bg-surface py-24">
         <div className="max-w-6xl mx-auto px-6">
           <Reveal>
             <div className="max-w-2xl mb-12">
-              <p className="font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase text-blue mb-3">Proven in production</p>
+              <p className="font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase text-blue mb-3">Our products</p>
               <h2 className="text-3xl md:text-4xl font-semibold text-foreground">Built by us</h2>
               <p className="mt-4 text-slate">Dedicated product pages are on the way.</p>
             </div>

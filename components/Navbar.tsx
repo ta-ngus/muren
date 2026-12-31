@@ -35,9 +35,9 @@ export default function Navbar() {
           : "bg-background border-b border-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
         <Link href="/" className="flex items-center" aria-label="MetricForge Technologies home">
-          <Logo />
+          <Logo className="h-7 sm:h-9 md:h-10 w-auto" />
         </Link>
 
         <nav className="hidden md:flex items-center gap-8" aria-label="Main">
