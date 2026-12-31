@@ -36,11 +36,11 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-        <Link href="/" className="flex items-center" aria-label="MetricForge Technologies home">
-          <Logo className="h-7 sm:h-9 md:h-10 w-auto" />
+        <Link href="/" className="flex shrink-0 items-center" aria-label="MetricForge Technologies home">
+          <Logo className="h-7 sm:h-9 lg:h-10 w-auto" />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8" aria-label="Main">
+        <nav className="hidden lg:flex items-center gap-8" aria-label="Main">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -62,7 +62,7 @@ export default function Navbar() {
           <ThemeToggle />
         </nav>
 
-        <div className="md:hidden flex items-center gap-3">
+        <div className="lg:hidden flex items-center gap-3">
           <ThemeToggle />
           <button
             className="text-foreground text-xl"
@@ -76,7 +76,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav className="md:hidden flex flex-col gap-4 px-6 pb-5 bg-background border-t border-surface-border" aria-label="Mobile">
+        <nav className="lg:hidden flex flex-col gap-4 px-6 pb-5 bg-background border-t border-surface-border" aria-label="Mobile">
           {links.map((link) => (
             <Link
               key={link.href}

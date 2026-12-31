@@ -51,7 +51,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 text-center text-xs text-white/40 py-5">
+      <div className="border-t border-white/10 text-center text-xs text-white/60 py-5">
         © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
       </div>
     </footer>

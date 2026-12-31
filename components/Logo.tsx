@@ -18,15 +18,17 @@ export default function Logo({
 }) {
   const f = files[variant];
   const alt = "MetricForge Technologies";
+  // Tells the browser how wide the logo really is on screen, so it downloads a small file
+  const sizes = variant === "horizontal" ? "240px" : "160px";
 
   if (onDark) {
-    return <Image src={f.light} alt={alt} width={f.w} height={f.h} className={className} />;
+    return <Image src={f.light} alt={alt} sizes={sizes} width={f.w} height={f.h} className={className} />;
   }
 
   return (
     <>
-      <Image src={f.dark} alt={alt} width={f.w} height={f.h} className={`${className} dark:hidden`} priority />
-      <Image src={f.light} alt="" aria-hidden="true" width={f.w} height={f.h} className={`${className} hidden dark:block`} priority />
+      <Image src={f.dark} alt={alt} sizes={sizes} width={f.w} height={f.h} className={`${className} dark:hidden`} priority />
+      <Image src={f.light} alt="" aria-hidden="true" sizes={sizes} width={f.w} height={f.h} className={`${className} hidden dark:block`} priority />
     </>
   );
 }
