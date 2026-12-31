@@ -136,7 +136,7 @@ Everything is in code. Edit the file, run `npm run build` to check it, then comm
 
 Pending items that depend on company registration or spend:
 
-- [ ] Final logo (placeholder wordmark in `components/Logo.tsx`)
+- [x] Final logo (placeholder wordmark in `components/Logo.tsx`)
 - [ ] Custom domain, professional email, and auto-renew reminders
 - [ ] Legal review of the Privacy Policy and Terms (pages show an "Under construction" notice)
 - [ ] Company registration details in the legal pages
@@ -148,3 +148,38 @@ Pending items that depend on company registration or spend:
 ## History
 
 See [CHANGELOG.md](CHANGELOG.md).
+## Updates (2026-12-31)
+
+### New pages and sections
+- `/faq`: questions are edited in `lib/faq.ts` (used by the page, the home preview and the FAQ structured data).
+- Quote brief on `/contact`: budget and timeline options are edited in `lib/contact.ts`. The same lists drive the form and the server validation in `app/api/contact/route.ts`.
+- Product cards (`components/ProductCards.tsx`) show "Coming soon" until real screenshots and details exist.
+- Technology toolkit (`components/TechStack.tsx`, logos from `react-icons`) and engineering note (`components/EngineeringNote.tsx`).
+- Chat assistant (`components/ChatAssistant.tsx`): keyword-based, answers only from site content. Set `whatsapp` in `lib/site.ts` (digits only, e.g. `2547XXXXXXXX`) to show WhatsApp buttons.
+
+### Maintenance notes
+- Edit FAQ answers, budget bands and timelines in `lib/`, not in components.
+- If `public/.well-known/security.txt` exists, renew its `Expires` date every year.
+- Before launch: custom domain, professional email, legal review of Privacy and Terms, then remove the "Under construction" banner.
+
+### Audit (Lighthouse 13.6.0, 2026-12-31)
+Performance 96, Accessibility 96, Best Practices 96, SEO 100.
+Open items: text contrast in a few places, image aspect ratios, hero/band video size, extra security headers.
+
+## Updates (2026-12-31)
+
+### New pages and sections
+- `/faq`: questions are edited in `lib/faq.ts` (used by the page, the home preview and the FAQ structured data).
+- Quote brief on `/contact`: budget and timeline options are edited in `lib/contact.ts`. The same lists drive the form and the server validation in `app/api/contact/route.ts`.
+- Product cards (`components/ProductCards.tsx`) show "Coming soon" until real screenshots and details exist.
+- Technology toolkit (`components/TechStack.tsx`, logos from `react-icons`) and engineering note (`components/EngineeringNote.tsx`).
+- Chat assistant (`components/ChatAssistant.tsx`): keyword-based, answers only from site content. Set `whatsapp` in `lib/site.ts` (digits only, e.g. `2547XXXXXXXX`) to show WhatsApp buttons.
+
+### Maintenance notes
+- Edit FAQ answers, budget bands and timelines in `lib/`, not in components.
+- If `public/.well-known/security.txt` exists, renew its `Expires` date every year.
+- Before launch: custom domain, professional email, legal review of Privacy and Terms, then remove the "Under construction" banner.
+
+### Audit (Lighthouse 13.6.0, 2026-12-31)
+Performance 96, Accessibility 96, Best Practices 96, SEO 100.
+Open items: text contrast in a few places, image aspect ratios, hero/band video size, extra security headers.

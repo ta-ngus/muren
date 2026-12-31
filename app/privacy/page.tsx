@@ -47,9 +47,14 @@ export default function Privacy() {
         Under the Kenya Data Protection Act, 2019, you have the right to access your personal data, correct it, request its deletion, and object to its processing. To exercise these rights, email <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
       </p>
 
-      <h2>Chat assistant, WhatsApp, and email</h2>
+            <h2>Chat assistant, WhatsApp, and email</h2>
       <p>
         Our website assistant runs in your browser and does not store your messages. If you contact us through WhatsApp or email, those services handle your messages under their own privacy policies.
+      </p>
+
+      <h2>Early access requests</h2>
+      <p>
+        If you ask for early access to one of our products, we may email you about that product&apos;s launch. You can ask us to stop at any time by contacting us.
       </p>
 
       <h2>Security</h2>

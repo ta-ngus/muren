@@ -23,3 +23,46 @@
 - Contact form with company (optional) and project type fields, plus a consultation callout
 - Website and web app development added as a service
 - Deployed on Vercel from GitHub
+## 2026-12-31
+
+### Added
+- FAQ page (`/faq`) with FAQPage structured data, plus a preview on the home page. Content lives in `lib/faq.ts`.
+- Request-a-quote brief: optional budget range and timeline on the contact form, validated server-side and included in the notification email. Options live in `lib/contact.ts`.
+- "Coming soon" product cards for BiasharaIQ and Amiri Lease, with "Request early access" buttons that pre-fill the contact form (`/contact?product=biasharaiq` or `amiri-lease`).
+- Engineering toolkit section with technology logos (Products page) and "Built with Engineering at the Core" section (About page).
+- Navbar: current-page highlight, FAQ link and "Get a Quote" button.
+- Back-to-top button.
+- Slide-in and image-sweep animations on About, Products and Contact.
+- Floating chat assistant (rule-based, no AI API, no message storage) and optional WhatsApp buttons.
+- Privacy policy: chat assistant, WhatsApp/email and early access wording.
+
+### Changed
+- Hero: concrete subline under the tagline.
+- Navbar logo is smaller on phones.
+- Products heading changed from "Proven in production" to "Our products".
+- New MetricForge Technologies logo set, favicon and Open Graph image.
+
+### Audit
+- Lighthouse 13.6.0 on the live site: Performance 96, Accessibility 96, Best Practices 96, SEO 100. FCP 0.6 s, LCP 0.8 s, TBT 0 ms, CLS 0.
+
+## 2026-12-31
+
+### Added
+- FAQ page (`/faq`) with FAQPage structured data, plus a preview on the home page. Content lives in `lib/faq.ts`.
+- Request-a-quote brief: optional budget range and timeline on the contact form, validated server-side and included in the notification email. Options live in `lib/contact.ts`.
+- "Coming soon" product cards for BiasharaIQ and Amiri Lease, with "Request early access" buttons that pre-fill the contact form (`/contact?product=biasharaiq` or `amiri-lease`).
+- Engineering toolkit section with technology logos (Products page) and "Built with Engineering at the Core" section (About page).
+- Navbar: current-page highlight, FAQ link and "Get a Quote" button.
+- Back-to-top button.
+- Slide-in and image-sweep animations on About, Products and Contact.
+- Floating chat assistant (rule-based, no AI API, no message storage) and optional WhatsApp buttons.
+- Privacy policy: chat assistant, WhatsApp/email and early access wording.
+
+### Changed
+- Hero: concrete subline under the tagline.
+- Navbar logo is smaller on phones.
+- Products heading changed from "Proven in production" to "Our products".
+- New MetricForge Technologies logo set, favicon and Open Graph image.
+
+### Audit
+- Lighthouse 13.6.0 on the live site: Performance 96, Accessibility 96, Best Practices 96, SEO 100. FCP 0.6 s, LCP 0.8 s, TBT 0 ms, CLS 0.

@@ -47,7 +47,7 @@ function Field({
     <div>
       <label htmlFor={id} className="block text-foreground font-medium mb-2 text-sm">
         {label}
-        {optional && <span className="text-slate/70 font-normal"> (optional)</span>}
+        {optional && <span className="text-slate font-normal"> (optional)</span>}
       </label>
       {children}
       {error && (
