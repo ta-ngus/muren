@@ -4,13 +4,31 @@ import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import { siteConfig } from "@/lib/site";
 
+const presets: Record<string, { projectType: string; message: string }> = {
+  biasharaiq: {
+    projectType: "Fintech / Financial System",
+    message: "I would like early access to BiasharaIQ.",
+  },
+  "amiri-lease": {
+    projectType: "Proptech / Lease Management",
+    message: "I would like early access to Amiri Lease.",
+  },
+};
+
 export const metadata: Metadata = {
   title: "Contact",
   description: `Request a quote or tell us about your project. ${siteConfig.name} builds websites, AI automation, fintech and enterprise software.`,
   alternates: { canonical: "/contact" },
 };
 
-export default function Contact() {
+export default async function Contact({
+  searchParams,
+}: {
+  searchParams: Promise<{ product?: string }>;
+}) {
+  const { product } = await searchParams;
+  const preset = product && Object.hasOwn(presets, product) ? presets[product] : undefined;
+
   return (
     <div>
       <PageHero
@@ -26,7 +44,7 @@ export default function Contact() {
             <p className="text-slate mb-8">
               Tell us a little about what you need and we&apos;ll reply by email. The budget and timeline are optional.
             </p>
-            <ContactForm />
+            <ContactForm preset={preset} />
           </Reveal>
         </div>
 

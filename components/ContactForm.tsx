@@ -59,10 +59,10 @@ function Field({
   );
 }
 
-export default function ContactForm() {
+export default function ContactForm({ preset }: { preset?: Partial<Fields> }) {
   const router = useRouter();
   const startedAt = useRef(Date.now());
-  const [form, setForm] = useState<Fields>(initial);
+  const [form, setForm] = useState<Fields>({ ...initial, ...preset });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);

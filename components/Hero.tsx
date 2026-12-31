@@ -41,8 +41,8 @@ export default function Hero() {
             </Reveal>
             <Reveal delay={150}>
               <p className="mt-6 max-w-xl text-lg text-white/80 leading-relaxed">
-                We design, build, and deliver intelligent digital solutions that solve real-world
-                challenges through software, artificial intelligence, and innovation.
+                Custom web apps, AI automation, and fintech and proptech systems for businesses in
+                Kenya and East Africa.
               </p>
             </Reveal>
             <Reveal delay={300}>

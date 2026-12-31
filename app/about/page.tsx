@@ -3,6 +3,7 @@ import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import ImageReveal from "@/components/ImageReveal";
 import PageHero from "@/components/PageHero";
+import EngineeringNote from "@/components/EngineeringNote";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -60,6 +61,8 @@ export default function About() {
           </ImageReveal>
         </div>
       </section>
+
+      <EngineeringNote />
 
       <section className="bg-surface py-24">
         <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 md:divide-x divide-surface-border gap-12 md:gap-0">
