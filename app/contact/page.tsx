@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Tell us about your project. ${siteConfig.name} builds websites, AI automation, fintech and enterprise software.`,
+  description: `Request a quote or tell us about your project. ${siteConfig.name} builds websites, AI automation, fintech and enterprise software.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -19,17 +19,19 @@ export default function Contact() {
         image="/images/about.jpg"
       />
 
-      <section className="max-w-6xl mx-auto px-6 py-24 grid md:grid-cols-5 gap-14">
+      <section id="quote" className="max-w-6xl mx-auto px-6 py-24 grid md:grid-cols-5 gap-14 scroll-mt-20">
         <div className="md:col-span-3">
-          <Reveal>
-            <h2 className="text-2xl font-semibold text-foreground mb-2">Send us a message</h2>
-            <p className="text-slate mb-8">Tell us a little about what you need and we&apos;ll reply by email.</p>
+          <Reveal direction="left">
+            <h2 className="text-2xl font-semibold text-foreground mb-2">Request a quote</h2>
+            <p className="text-slate mb-8">
+              Tell us a little about what you need and we&apos;ll reply by email. The budget and timeline are optional.
+            </p>
             <ContactForm />
           </Reveal>
         </div>
 
         <aside className="md:col-span-2">
-          <Reveal delay={150}>
+          <Reveal direction="right" delay={150}>
             <div className="md:sticky md:top-28 space-y-8">
               <div className="bg-charcoal text-white p-8">
                 <p className="font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase text-cyan">

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
+import ProductCards from "@/components/ProductCards";
 
 export const metadata: Metadata = {
   title: "What We Build",
@@ -39,7 +40,6 @@ export default function Products() {
         title="Solutions shaped around your challenge."
         description="Every organization's problem is different. Here's where we bring the deepest expertise, and what we can build for you."
         image="/images/service-web.jpg"
-        video="/videos/products.mp4"
       />
 
       {/* Capabilities */}
@@ -52,14 +52,10 @@ export default function Products() {
         </Reveal>
         <div className="grid md:grid-cols-2 gap-x-16">
           {capabilities.map((cap, i) => (
-            <Reveal key={cap.name} delay={(i % 2) * 100}>
+            <Reveal key={cap.name} direction={i % 2 === 0 ? "left" : "right"} delay={(Math.floor(i / 2) % 2) * 100}>
               <div className="group border-t border-surface-border hover:border-blue transition-colors pt-6 pb-12">
-                <p className="font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase text-blue mb-2">
-                  {cap.category}
-                </p>
-                <h3 className="text-xl font-semibold text-foreground mb-3 group-hover:text-blue transition-colors">
-                  {cap.name}
-                </h3>
+                <p className="font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase text-blue mb-2">{cap.category}</p>
+                <h3 className="text-xl font-semibold text-foreground mb-3 group-hover:text-blue transition-colors">{cap.name}</h3>
                 <p className="text-slate leading-relaxed">{cap.description}</p>
               </div>
             </Reveal>
@@ -107,31 +103,17 @@ export default function Products() {
         </Reveal>
       </section>
 
-      {/* Built by us */}
+      {/* Our own products */}
       <section className="bg-surface py-24">
         <div className="max-w-6xl mx-auto px-6">
           <Reveal>
             <div className="max-w-2xl mb-12">
               <p className="font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase text-blue mb-3">Proven in production</p>
               <h2 className="text-3xl md:text-4xl font-semibold text-foreground">Built by us</h2>
+              <p className="mt-4 text-slate">Dedicated product pages are on the way.</p>
             </div>
           </Reveal>
-          <div className="grid md:grid-cols-2 gap-8">
-            <Reveal>
-              <div className="h-full border border-surface-border border-t-4 border-t-violet bg-background p-8">
-                <p className="font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase text-violet">Fintech</p>
-                <h3 className="text-xl font-semibold text-foreground mt-2 mb-2">BiasharaIQ</h3>
-                <p className="text-slate">A financial management and tax compliance platform for businesses.</p>
-              </div>
-            </Reveal>
-            <Reveal delay={150}>
-              <div className="h-full border border-surface-border border-t-4 border-t-cyan bg-background p-8">
-                <p className="font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase text-cyan">Proptech</p>
-                <h3 className="text-xl font-semibold text-foreground mt-2 mb-2">Amiri Lease</h3>
-                <p className="text-slate">An AI-powered commercial lease management platform.</p>
-              </div>
-            </Reveal>
-          </div>
+          <ProductCards />
         </div>
       </section>
 
@@ -145,8 +127,8 @@ export default function Products() {
             <p className="mt-5 text-white/80 max-w-xl text-lg">
               Let&apos;s talk through what you&apos;re trying to build and figure out the right approach together.
             </p>
-            <Link href="/contact" className="fold-tr btn-shine mt-8 inline-block bg-blue hover:bg-violet text-white font-semibold px-8 py-4 transition-colors">
-              Let&apos;s Talk
+            <Link href="/contact#quote" className="fold-tr btn-shine mt-8 inline-block bg-blue hover:bg-violet text-white font-semibold px-8 py-4 transition-colors">
+              Request a Quote
             </Link>
           </Reveal>
         </div>

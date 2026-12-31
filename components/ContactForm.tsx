@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { PROJECT_TYPES } from "@/lib/contact";
+import { BUDGETS, PROJECT_TYPES, TIMELINES } from "@/lib/contact";
 import { siteConfig } from "@/lib/site";
 
 type Fields = {
@@ -11,6 +11,8 @@ type Fields = {
   company: string;
   email: string;
   projectType: string;
+  budget: string;
+  timeline: string;
   message: string;
   consent: boolean;
   website: string; // honeypot
@@ -21,6 +23,8 @@ const initial: Fields = {
   company: "",
   email: "",
   projectType: "",
+  budget: "",
+  timeline: "",
   message: "",
   consent: false,
   website: "",
@@ -137,7 +141,34 @@ export default function ContactForm() {
         </select>
       </Field>
 
-      <Field id="message" label="Message" error={errors.message}>
+      <fieldset className="border-t border-surface-border pt-6">
+        <legend className="mb-1 text-sm font-semibold text-foreground">Project brief (optional)</legend>
+        <p className="mb-5 text-sm text-slate">
+          Optional, but it helps us prepare a more accurate quote.
+        </p>
+        <div className="grid sm:grid-cols-2 gap-6">
+          <Field id="budget" label="Estimated budget" error={errors.budget}>
+            <select id="budget" name="budget" value={form.budget} onChange={handleChange}
+              className={input("budget")} {...a11y("budget")}>
+              <option value="">Select a range</option>
+              {BUDGETS.map((b) => (
+                <option key={b} value={b}>{b}</option>
+              ))}
+            </select>
+          </Field>
+          <Field id="timeline" label="Timeline" error={errors.timeline}>
+            <select id="timeline" name="timeline" value={form.timeline} onChange={handleChange}
+              className={input("timeline")} {...a11y("timeline")}>
+              <option value="">Select a timeline</option>
+              {TIMELINES.map((t) => (
+                <option key={t} value={t}>{t}</option>
+              ))}
+            </select>
+          </Field>
+        </div>
+      </fieldset>
+
+      <Field id="message" label="Tell us about your project" error={errors.message}>
         <textarea id="message" name="message" required rows={6} maxLength={3000}
           value={form.message} onChange={handleChange} className={input("message")} {...a11y("message")} />
       </Field>
@@ -174,7 +205,7 @@ export default function ContactForm() {
 
       <button type="submit" disabled={submitting}
         className="fold-tr btn-shine bg-blue hover:bg-violet disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold px-8 py-3 transition-colors">
-        {submitting ? "Sending..." : "Send Message"}
+        {submitting ? "Sending..." : "Send Request"}
       </button>
     </form>
   );

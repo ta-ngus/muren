@@ -5,6 +5,9 @@ import Reveal from "@/components/Reveal";
 import ImageReveal from "@/components/ImageReveal";
 import Hero from "@/components/Hero";
 import VideoBand from "@/components/VideoBand";
+import ProductCards from "@/components/ProductCards";
+import FaqList from "@/components/FaqList";
+import { faqs } from "@/lib/faq";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -155,7 +158,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Video band (add public/videos/band.mp4; without it, the dark gradient shows) */}
+      {/* Video band (public/videos/band.mp4; without it the dark gradient shows) */}
       <VideoBand
         video="/videos/band.mp4"
         eyebrow="How we work"
@@ -173,19 +176,24 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-semibold text-foreground">Software we have built ourselves</h2>
           </div>
         </Reveal>
-        <div className="grid md:grid-cols-2 gap-8">
-          <Reveal direction="left">
-            <div className="h-full border border-surface-border border-t-4 border-t-violet bg-surface p-8 transition-transform duration-300 hover:-translate-y-1">
-              <p className="font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase text-violet">Fintech</p>
-              <h3 className="text-xl font-semibold text-foreground mt-2 mb-2">BiasharaIQ</h3>
-              <p className="text-slate">A financial management and tax compliance platform designed to simplify financial operations for businesses.</p>
+        <ProductCards />
+      </section>
+
+      {/* FAQ preview */}
+      <section className="bg-surface py-24">
+        <div className="max-w-4xl mx-auto px-6">
+          <Reveal>
+            <div className="mb-12">
+              <p className="font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase text-blue mb-3">FAQ</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-foreground">Common questions</h2>
             </div>
           </Reveal>
-          <Reveal direction="right" delay={150}>
-            <div className="h-full border border-surface-border border-t-4 border-t-cyan bg-surface p-8 transition-transform duration-300 hover:-translate-y-1">
-              <p className="font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase text-cyan">Proptech</p>
-              <h3 className="text-xl font-semibold text-foreground mt-2 mb-2">Amiri Lease</h3>
-              <p className="text-slate">An AI-powered commercial lease management platform that automates lease administration through intelligent document processing and workflow automation.</p>
+          <FaqList items={faqs.slice(0, 5)} />
+          <Reveal>
+            <div className="mt-10">
+              <Link href="/faq" className="text-blue font-semibold hover:text-violet transition-colors">
+                See all questions →
+              </Link>
             </div>
           </Reveal>
         </div>
@@ -202,8 +210,8 @@ export default function Home() {
               Whether you need a custom solution or want to explore what we can build, we&apos;d love to hear from you.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Link href="/contact" className="fold-tr btn-shine bg-blue hover:bg-violet text-white font-semibold px-8 py-4 transition-colors">
-                Start a Conversation
+              <Link href="/contact#quote" className="fold-tr btn-shine bg-blue hover:bg-violet text-white font-semibold px-8 py-4 transition-colors">
+                Request a Quote
               </Link>
               {waNumber && (
                 <a href={`https://wa.me/${waNumber}`} target="_blank" rel="noopener noreferrer" className={ghostButton}>

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { z } from "zod";
-import { PROJECT_TYPES } from "@/lib/contact";
+import { BUDGETS, PROJECT_TYPES, TIMELINES } from "@/lib/contact";
 import { siteConfig } from "@/lib/site";
 
 export const runtime = "nodejs";
@@ -11,6 +11,8 @@ const schema = z.object({
   company: z.string().trim().max(120).default(""),
   email: z.string().trim().max(254).email("Please enter a valid email address."),
   projectType: z.enum(PROJECT_TYPES, { message: "Please choose a project type." }),
+  budget: z.enum(BUDGETS).or(z.literal("")).default(""),
+  timeline: z.enum(TIMELINES).or(z.literal("")).default(""),
   message: z
     .string()
     .trim()
@@ -94,7 +96,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, errors }, { status: 400 });
   }
 
-  const { name, company, email, projectType, message, startedAt } = parsed.data;
+  const { name, company, email, projectType, budget, timeline, message, startedAt } = parsed.data;
 
   // Time trap: humans take more than 2 seconds to fill a form.
   if (Date.now() - startedAt < 2000) {
@@ -127,13 +129,15 @@ export async function POST(request: Request) {
       to: process.env.CONTACT_TO ?? user,
       replyTo: { name: clean(name), address: email },
       subject: `New enquiry: ${clean(projectType)} - ${clean(name)}`,
-      text: `Name: ${name}\nCompany: ${company || "N/A"}\nEmail: ${email}\nProject type: ${projectType}\n\n${message}`,
+      text: `Name: ${name}\nCompany: ${company || "N/A"}\nEmail: ${email}\nProject type: ${projectType}\nBudget: ${budget || "Not specified"}\nTimeline: ${timeline || "Not specified"}\n\n${message}`,
       html: `
         <h2>New website enquiry</h2>
         <p><strong>Name:</strong> ${escapeHtml(name)}</p>
         <p><strong>Company:</strong> ${escapeHtml(company || "N/A")}</p>
         <p><strong>Email:</strong> ${escapeHtml(email)}</p>
         <p><strong>Project type:</strong> ${escapeHtml(projectType)}</p>
+        <p><strong>Budget:</strong> ${escapeHtml(budget || "Not specified")}</p>
+        <p><strong>Timeline:</strong> ${escapeHtml(timeline || "Not specified")}</p>
         <p><strong>Message:</strong></p>
         <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
       `,

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -9,10 +10,12 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/products", label: "Products" },
+  { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -21,6 +24,8 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <header
@@ -40,11 +45,20 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="relative text-foreground font-medium text-sm tracking-wide after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-blue after:transition-all after:duration-300 hover:after:w-full"
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={`relative text-foreground font-medium text-sm tracking-wide after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:bg-blue after:transition-all after:duration-300 ${
+                isActive(link.href) ? "after:w-full" : "after:w-0 hover:after:w-full"
+              }`}
             >
               {link.label}
             </Link>
           ))}
+          <Link
+            href="/contact#quote"
+            className="fold-tr btn-shine bg-blue hover:bg-violet text-white text-sm font-semibold px-5 py-2.5 transition-colors"
+          >
+            Get a Quote
+          </Link>
           <ThemeToggle />
         </nav>
 
@@ -68,11 +82,19 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="text-foreground font-medium hover:text-blue transition-colors"
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={`font-medium transition-colors hover:text-blue ${isActive(link.href) ? "text-blue" : "text-foreground"}`}
             >
               {link.label}
             </Link>
           ))}
+          <Link
+            href="/contact#quote"
+            onClick={() => setOpen(false)}
+            className="fold-tr bg-blue text-center text-white font-semibold px-5 py-3"
+          >
+            Get a Quote
+          </Link>
         </nav>
       )}
     </header>

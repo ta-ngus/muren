@@ -19,7 +19,7 @@ export default function Privacy() {
 
       <h2>What we collect</h2>
       <ul>
-        <li><strong>Enquiry details</strong> you submit through our contact form: your name, company (optional), email address, project type, and message.</li>
+        <li><strong>Enquiry details</strong> you submit through our contact form: your name, company (optional), email address, project type, optional budget range and timeline, and message.</li>
         <li><strong>Basic usage data</strong> such as pages visited, referring page, device and browser type, and approximate country, collected through privacy-friendly analytics that do not use cookies or track you across other websites.</li>
         <li><strong>A theme preference</strong> (light or dark) stored in your browser&apos;s local storage so the site remembers your choice. It is not sent to us.</li>
       </ul>
@@ -45,6 +45,11 @@ export default function Privacy() {
       <h2>Your rights</h2>
       <p>
         Under the Kenya Data Protection Act, 2019, you have the right to access your personal data, correct it, request its deletion, and object to its processing. To exercise these rights, email <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
+      </p>
+
+      <h2>Chat assistant, WhatsApp, and email</h2>
+      <p>
+        Our website assistant runs in your browser and does not store your messages. If you contact us through WhatsApp or email, those services handle your messages under their own privacy policies.
       </p>
 
       <h2>Security</h2>
